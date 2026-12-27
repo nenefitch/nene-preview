@@ -10,6 +10,19 @@ button{background:none;font:inherit;color:inherit;border:none;padding:0;cursor:p
 :focus-visible{outline:3px solid #9bb7ff;outline-offset:4px}
 .skip{position:fixed;top:-120px;padding:12px;background:white;color:black;z-index:10}.skip:focus{top:12px;left:12px}
 .symbols{position:absolute;width:0;height:0}
+/* Only replace the native cursor once a mouse has supplied real coordinates. */
+.nene-pointer{display:none;position:fixed;top:0;left:0;z-index:1000;pointer-events:none;width:0;height:0}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+  body.dot-active:not(:has(dialog[open],input:hover,textarea:hover,select:hover,[contenteditable]:hover)){
+    cursor:none;
+    & :is(a,button,summary), & :is(a,button,summary) *{cursor:none}
+    & .nene-pointer{display:block}
+  }
+  .nene-pointer:before{content:'';position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;width:12px;height:12px;box-sizing:border-box;background:currentColor;color:#4468ff;border:2px solid currentColor;box-shadow:0 0 0 1px #ffffff42,0 1px 4px #03051833;transition:width .16s ease-out,height .16s ease-out,background-color .13s,color .12s}
+  body:has(:is(a,button,summary):hover) .nene-pointer:before{width:28px;height:28px;background:transparent}
+  body:has(.pill:hover) .nene-pointer:before{color:white}
+  body:active .nene-pointer:before,body:has(:is(a,button,summary):active) .nene-pointer:before{width:8px;height:8px;background:currentColor;transition-duration:.06s}
+}
 .icon{width:1.27em;height:1.27em;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;transition:translate .24s}
 .up{transform:rotate(-45deg)}.down{transform:rotate(90deg)}.north{transform:rotate(-90deg)}
 .frame{width:min(100% - 2 * var(--gutter),1400px);margin-inline:auto}

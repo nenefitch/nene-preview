@@ -157,3 +157,26 @@ for (const button of document.querySelectorAll('.foot-links [aria-controls]')) {
   const notice = document.getElementById(button.getAttribute('aria-controls'));
   button.addEventListener('click', () => notice.showModal());
 }
+
+// The visual pointer never intercepts clicks. CSS handles hover changes while scrolling.
+const mouseMode = matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
+const pointer = document.createElement('span');
+pointer.className = 'nene-pointer';
+pointer.setAttribute('aria-hidden', 'true');
+document.body.append(pointer);
+function restorePointer() {
+  document.body.classList.remove('dot-active');
+}
+function positionPointer(event) {
+  if (!mouseMode.matches || event.pointerType !== 'mouse') return restorePointer();
+  pointer.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+  document.body.classList.add('dot-active');
+}
+document.addEventListener('pointermove', positionPointer, {passive:true});
+document.addEventListener('pointerdown', positionPointer, {passive:true});
+document.documentElement.addEventListener('pointerleave', restorePointer);
+document.addEventListener('pointercancel', restorePointer);
+document.addEventListener('visibilitychange', restorePointer);
+document.addEventListener('keydown', restorePointer);
+window.addEventListener('blur', restorePointer);
+mouseMode.addEventListener('change', restorePointer);
